@@ -1,0 +1,33 @@
+version: "3.9"
+
+# -----------------------------------------------------------------------
+# AIS Collision Detector – Docker Compose
+#
+# Usage:
+#   Place the raw Danish AIS CSV file(s) for December 2021 in ./data/
+#   Then run:  docker compose up
+#
+# The container will:
+#   1. Process all CSV files in ./data/
+#   2. Write collision_results.txt, two PNG plots to ./output/
+# -----------------------------------------------------------------------
+
+services:
+  ais-collision-detector:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ais-collision-detector:latest
+    container_name: ais_collision_run
+    environment:
+      - DATA_DIR=/data
+      - OUTPUT_DIR=/output
+    volumes:
+      # Mount host ./data directory into container (read-only)
+      - ./data:/data:ro
+      # Mount host ./output directory for results
+      - ./output:/output
+    # Spark needs a reasonably large shared memory for broadcast joins
+    shm_size: "2gb"
+    # Remove container after run (results are in ./output/)
+    restart: "no"

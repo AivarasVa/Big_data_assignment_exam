@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Data files (too large for git; download separately)
+data/
+*.csv
+*.zip
+*.tar.gz
+
+# Docker output artifacts
+output/*
+!output/
+!output/collision_01_265802910_vs_265828130.png
+!output/collision_02_265755000_vs_265750000.png
+!output/collision_03_265646280_vs_266334000.png
+!output/collision_04_219023619_vs_219029731.png
+!output/collision_05_261003220_vs_261005970.png
+!output/collision_06_219021240_vs_232018267.png
+
+# Spark
+derby.log
+metastore_db/
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Virtual environments
+.venv/
+venv/
+env/
